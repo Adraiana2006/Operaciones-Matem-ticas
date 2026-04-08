@@ -1,4 +1,4 @@
-import operaciones
+import Operaciones
 
 try:
     a = float(input("Introduce el primer número: "))
