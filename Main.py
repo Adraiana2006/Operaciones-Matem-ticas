@@ -1,22 +1,38 @@
 import Operaciones
 
-try:
-    a = float(input("Introduce el primer número: "))
-    b = float(input("Introduce el segundo número: "))
-    op = input("Operación (suma, resta, multiplicacion, division): ").lower()
+def ejecutar_calculadora():
+    print("--- Calculadora Modular ---")
+    
+    try:
+        # 1. Solicitar los números al usuario
+        a = float(input("Introduce el primer número: "))
+        b = float(input("Introduce el segundo número: "))
+        
+        # 2. Solicitar la operación
+        print("\nOpciones: suma, resta, multiplicacion, division")
+        op = input("¿Qué operación desea hacer?: ").lower().strip()
+        
+        # 3. Lógica para llamar al módulo operaciones
+        if op == "suma":
+            resultado = Operaciones.sumar(a, b)
+        elif op == "resta":
+            resultado = Operaciones.restar(a, b)
+        elif op == "multiplicacion":
+            resultado = Operaciones.multiplicar(a, b)
+        elif op == "division":
+            resultado = Operaciones.dividir(a, b)
+        else:
+            resultado = None
+            print("\nError: Operación no reconocida.")
 
-    if op == "suma":
-        res = operaciones.sumar(a, b)
-    elif op == "resta":
-        res = operaciones.restar(a, b)
-    elif op == "multiplicacion":
-        res = operaciones.multiplicar(a, b)
-    elif op == "division":
-        res = operaciones.dividir(a, b)
-    else:
-        res = "Operación no reconocida"
+        # 4. Mostrar el resultado final
+        if resultado is not None:
+            print(f"\n[!] El resultado de la {op} es: {resultado}")
 
-    print(f"Resultado: {res}")
+    except ValueError:
+        print("\nError: Por favor, introduce solo números válidos.")
+    except Exception as e:
+        print(f"\nOcurrió un error inesperado: {e}")
 
-except ValueError:
-    print("Error: Por favor introduce solo números.")
+if __name__ == "__main__":
+    ejecutar_calculadora()
